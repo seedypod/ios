@@ -30,19 +30,33 @@ enum GardenUpdates {
         let key = "seen.\(unit.absoluteString)"
         let previous = defaults.stringArray(forKey: key)
         let active = alerts.filter { $0.active && $0.dismissedAt == nil && $0.acknowledgedAt == nil }
-        defaults.set(active.map(identity), forKey: key)
-        guard let previous else { return [] }
+        guard let previous else {
+            remember(active, unit: unit, defaults: defaults)
+            return []
+        }
         let seen = Set(previous)
         return active.filter { !seen.contains(identity($0)) }
     }
+
+    static func remember(_ alerts: [CoreAlert], unit: URL, defaults: UserDefaults) {
+        let key = "seen.\(unit.absoluteString)"
+        let previous = defaults.stringArray(forKey: key) ?? []
+        let ids = alerts.map(identity)
+        let current = Set(ids)
+        defaults.set(Array((previous.filter { !current.contains($0) } + ids).suffix(max(512, ids.count))), forKey: key)
+    }
+
+    private static var submitting = Set<URL>()
 
     private static func identity(_ alert: CoreAlert) -> String { "\(alert.id)-\(alert.raisedAt)" }
 
     static func schedule() {
         let scheduler = BGTaskScheduler.shared
-        scheduler.cancel(taskRequestWithIdentifier: taskID)
         let connection = Connection()
-        guard case .unit(let url) = connection.target, UserDefaults.standard.bool(forKey: enabledKey(url)) else { return }
+        guard case .unit(let url) = connection.target, UserDefaults.standard.bool(forKey: enabledKey(url)) else {
+            scheduler.cancel(taskRequestWithIdentifier: taskID)
+            return
+        }
         let request = BGAppRefreshTaskRequest(identifier: taskID)
         request.earliestBeginDate = Date.now.addingTimeInterval(15 * 60)
         try? scheduler.submit(request)
@@ -58,7 +72,12 @@ enum GardenUpdates {
     }
 
     static func notify(_ alerts: [CoreAlert], unit: URL) async {
-        guard Connection().target == .unit(unit), UserDefaults.standard.bool(forKey: enabledKey(unit)) else { return }
+        guard submitting.insert(unit).inserted else { return }
+        defer { submitting.remove(unit) }
+        let center = UNUserNotificationCenter.current()
+        let settings = await center.notificationSettings()
+        guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus),
+              !Task.isCancelled, Connection().target == .unit(unit), UserDefaults.standard.bool(forKey: enabledKey(unit)) else { return }
         let fresh = newAlerts(alerts, unit: unit, defaults: .standard)
         guard let first = fresh.first else { return }
         let content = UNMutableNotificationContent()
@@ -66,26 +85,50 @@ enum GardenUpdates {
         content.body = fresh.count == 1 ? first.detail : "Open seedypod to review the new alerts."
         content.sound = .default
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-        try? await UNUserNotificationCenter.current().add(request)
+        do {
+            try await center.add(request)
+            remember(fresh, unit: unit, defaults: .standard)
+        } catch {
+            // The next snapshot retries still-active alerts.
+            return
+        }
     }
 
-    nonisolated static func watering(_ pump: ActuatorState?, enabled: Bool) async {
-        let foreground = await MainActor.run { UIApplication.shared.applicationState == .active }
-        guard !Task.isCancelled else { return }
-        let run = enabled && pump?.on == true ? pump?.since : nil
-        let seconds = pump?.remainingS ?? 0
-        let end = Date.now.addingTimeInterval(Double(seconds))
+    private static var reconciliation: Task<Void, Never>?
+
+    nonisolated static func expectedEnd(_ pump: ActuatorState?, observed: Date, now: Date) -> Date? {
+        guard let pump, pump.on, let seconds = pump.remainingS, seconds > 0 else { return nil }
+        let end = observed.addingTimeInterval(Double(seconds))
+        return end > now ? end : nil
+    }
+
+    static func watering(_ pump: ActuatorState?, unit: URL?, observed: Date) {
+        let previous = reconciliation
+        previous?.cancel()
+        reconciliation = Task {
+            await previous?.value
+            guard !Task.isCancelled else { return }
+            await reconcile(pump, unit: unit, observed: observed)
+        }
+    }
+
+    nonisolated private static func reconcile(_ pump: ActuatorState?, unit: URL?, observed: Date) async {
+        let enabled = UserDefaults.standard.bool(forKey: "wateringActivity")
+        let end = enabled ? expectedEnd(pump, observed: observed, now: .now) : nil
+        let run = unit.flatMap { url in pump.map { "\(url.absoluteString)|\($0.since)" } }
         for activity in Activity<WateringAttributes>.activities {
-            if activity.attributes.run != run || seconds <= 0 {
+            guard !Task.isCancelled else { return }
+            if activity.attributes.run != run || end == nil {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
         }
-        guard let run, seconds > 0, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        guard let unit, await MainActor.run(body: { Connection().target == .unit(unit) }), !Task.isCancelled,
+              let run, let end, end > .now, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         let state = WateringAttributes.ContentState(expectedEnd: end)
         let content = ActivityContent(state: state, staleDate: end)
         if let current = Activity<WateringAttributes>.activities.first(where: { $0.attributes.run == run }) {
             if abs(current.content.state.expectedEnd.timeIntervalSince(end)) > 2 { await current.update(content) }
-        } else if foreground && !Task.isCancelled {
+        } else if await MainActor.run(body: { UIApplication.shared.applicationState == .active }), !Task.isCancelled {
             _ = try? Activity.request(attributes: WateringAttributes(run: run), content: content)
         }
     }

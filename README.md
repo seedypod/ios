@@ -28,7 +28,7 @@ establishes a silent baseline. The app checks active alerts while open and
 requests opportunistic background refreshes on the local network. iOS decides
 when to run them. An alert that clears between checks can be missed.
 
-Turn on **Watering Live Activity** and open the app during a bounded run to
+Turn on **Watering Live Activity for all units** and open the app during a bounded run to
 see its estimated remaining time. The countdown can go stale while the app is
 suspended. Open the app to verify pump status. Both options default to off.
 

@@ -51,17 +51,13 @@ struct HomeView: View {
             if store.loading { ProgressView().controlSize(.large) }
         }
         .task { await store.run() }
-        .task(id: snapshot?.alerts) {
+        .task(id: store.observed) {
             if case .unit(let url) = connection.target, let alerts = snapshot?.alerts {
                 await GardenUpdates.notify(alerts, unit: url)
             }
         }
-        .task(id: snapshot?.pump) {
-            await GardenUpdates.watering(snapshot?.pump, enabled: wateringActivity && !connection.isDemo)
-        }
-        .onChange(of: wateringActivity) { _, enabled in
-            Task { await GardenUpdates.watering(snapshot?.pump, enabled: enabled && !connection.isDemo) }
-        }
+        .onChange(of: store.observed, initial: true) { _, _ in reconcileWatering() }
+        .onChange(of: wateringActivity) { _, _ in reconcileWatering() }
         // Back from the background: catch up now rather than at the next event or poll.
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { GardenUpdates.schedule() }
@@ -84,6 +80,14 @@ struct HomeView: View {
             .presentationBackground(Theme.card)
             .presentationDetents(p == .settings ? [.large] : [.medium, .large])
         }
+    }
+
+    private func reconcileWatering() {
+        guard case .unit(let url) = connection.target else {
+            GardenUpdates.watering(nil, unit: nil, observed: .now)
+            return
+        }
+        GardenUpdates.watering(store.snapshot?.pump, unit: url, observed: store.observed)
     }
 
     private func header(_ snapshot: HomeSnapshot?, _ pods: [TowerPod]) -> some View {

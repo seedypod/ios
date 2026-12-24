@@ -240,6 +240,10 @@ import Testing
         #expect(GardenUpdates.newAlerts([alert(1)], unit: kitchen, defaults: defaults).isEmpty)
         let next = [alert(1), alert(2), alert(3, dismissed: true)]
         #expect(GardenUpdates.newAlerts(next, unit: kitchen, defaults: defaults) == [alert(2)])
+        // Until submission succeeds the same alert remains eligible.
+        #expect(GardenUpdates.newAlerts(next, unit: kitchen, defaults: defaults) == [alert(2)])
+        GardenUpdates.remember([alert(2)], unit: kitchen, defaults: defaults)
+        #expect(GardenUpdates.newAlerts([], unit: kitchen, defaults: defaults).isEmpty)
         #expect(GardenUpdates.newAlerts(next, unit: kitchen, defaults: defaults).isEmpty)
         #expect(GardenUpdates.newAlerts(next, unit: porch, defaults: defaults).isEmpty)
         GardenUpdates.setEnabled(false, unit: kitchen, defaults: defaults)
@@ -247,5 +251,12 @@ import Testing
         let later = next + [alert(3)]
         #expect(GardenUpdates.newAlerts(later, unit: kitchen, defaults: defaults).isEmpty)
         #expect(GardenUpdates.newAlerts(later, unit: porch, defaults: defaults) == [alert(3)])
+    }
+
+    @Test @MainActor func countdownUsesObservationTime() {
+        let start = Date(timeIntervalSince1970: 100)
+        let pump = ActuatorState(on: true, level: 30, since: "run", remainingS: 60)
+        #expect(GardenUpdates.expectedEnd(pump, observed: start, now: start.addingTimeInterval(30)) == start.addingTimeInterval(60))
+        #expect(GardenUpdates.expectedEnd(pump, observed: start, now: start.addingTimeInterval(61)) == nil)
     }
 }

@@ -4,6 +4,7 @@ import UserNotifications
 /// The unit, the connection and its key, and a way back to the connect screen.
 struct SettingsView: View {
     @Environment(Connection.self) private var connection
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
     let system: SystemInfo?
     @AppStorage("wateringActivity") private var wateringActivity = false
@@ -42,13 +43,19 @@ struct SettingsView: View {
                         if denied, let settings = URL(string: UIApplication.openSettingsURLString) {
                             Link("Allow notifications in iOS Settings", destination: settings)
                         }
-                        Toggle("Watering Live Activity", isOn: $wateringActivity)
+                        Toggle("Watering Live Activity for all units", isOn: $wateringActivity)
                     } header: {
                         Text("Local updates")
                     } footer: {
                         Text("The first check is silent. Background checks depend on iOS and local network access. Open the app during watering to start an estimated countdown.")
                     }
-                    .onAppear { alerts = UserDefaults.standard.bool(forKey: GardenUpdates.enabledKey(url)) }
+                    .task(id: scenePhase) {
+                        guard scenePhase == .active else { return }
+                        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+                        guard !Task.isCancelled else { return }
+                        denied = status == .denied
+                        alerts = !denied && UserDefaults.standard.bool(forKey: GardenUpdates.enabledKey(url))
+                    }
                 }
 
                 if !connection.isDemo {
@@ -72,7 +79,7 @@ struct SettingsView: View {
                         dismiss()
                         connection.disconnect()
                         GardenUpdates.schedule()
-                        Task { await GardenUpdates.watering(nil, enabled: false) }
+                        GardenUpdates.watering(nil, unit: nil, observed: .now)
                     }
                 }
 
