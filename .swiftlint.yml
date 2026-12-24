@@ -1,6 +1,7 @@
 included:
   - Seedypod
   - SeedypodTests
+  - Watering
 
 # Start lenient — tighten over time (same baseline as sleepypod/ios)
 disabled_rules:

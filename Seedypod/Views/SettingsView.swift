@@ -1,10 +1,15 @@
 import SwiftUI
+import UserNotifications
 
 /// The unit, the connection and its key, and a way back to the connect screen.
 struct SettingsView: View {
     @Environment(Connection.self) private var connection
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
     let system: SystemInfo?
+    @AppStorage("wateringActivity") private var wateringActivity = false
+    @State private var alerts = false
+    @State private var denied = false
     @State private var key = ""
 
     var body: some View {
@@ -29,6 +34,30 @@ struct SettingsView: View {
                     }
                 }
 
+                if case .unit(let url) = connection.target {
+                    Section {
+                        Toggle("Garden alerts", isOn: Binding(
+                            get: { alerts },
+                            set: { setAlerts($0, for: url) }
+                        ))
+                        if denied, let settings = URL(string: UIApplication.openSettingsURLString) {
+                            Link("Allow notifications in iOS Settings", destination: settings)
+                        }
+                        Toggle("Watering Live Activity for all units", isOn: $wateringActivity)
+                    } header: {
+                        Text("Local updates")
+                    } footer: {
+                        Text("The first check is silent. Background checks depend on iOS and local network access. Open the app during watering to start an estimated countdown.")
+                    }
+                    .task(id: scenePhase) {
+                        guard scenePhase == .active else { return }
+                        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+                        guard !Task.isCancelled else { return }
+                        denied = status == .denied
+                        alerts = !denied && UserDefaults.standard.bool(forKey: GardenUpdates.enabledKey(url))
+                    }
+                }
+
                 if !connection.isDemo {
                     Section {
                         SecureField("API key", text: $key)
@@ -49,6 +78,8 @@ struct SettingsView: View {
                     Button(connection.isDemo ? "Leave the demo" : "Connect to another unit", role: .destructive) {
                         dismiss()
                         connection.disconnect()
+                        GardenUpdates.schedule()
+                        GardenUpdates.watering(nil, unit: nil, observed: .now)
                     }
                 }
 
@@ -65,6 +96,25 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .onAppear { key = connection.apiKey }
+        }
+    }
+
+    private func setAlerts(_ enabled: Bool, for url: URL) {
+        alerts = enabled
+        denied = false
+        if !enabled {
+            GardenUpdates.setEnabled(false, unit: url, defaults: .standard)
+            GardenUpdates.schedule()
+            return
+        }
+        Task {
+            let center = UNUserNotificationCenter.current()
+            let allowed = (try? await center.requestAuthorization(options: [.alert, .sound])) == true
+            guard alerts, connection.target == .unit(url) else { return }
+            denied = !allowed
+            alerts = allowed
+            GardenUpdates.setEnabled(allowed, unit: url, defaults: .standard)
+            await GardenUpdates.check()
         }
     }
 

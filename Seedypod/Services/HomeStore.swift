@@ -6,6 +6,7 @@ import Observation
 @MainActor
 @Observable
 final class HomeStore {
+    private(set) var observed = Date.distantPast
     private(set) var snapshot: HomeSnapshot?
     private(set) var system: SystemInfo?
     private(set) var error: APIError?
@@ -40,7 +41,11 @@ final class HomeStore {
         loading = snapshot == nil
         defer { loading = false }
         do {
-            snapshot = try await api.home()
+            let started = Date.now
+            let latest = try await api.home()
+            guard started >= observed else { return }
+            observed = started
+            snapshot = latest
             error = nil
         } catch let e as APIError {
             error = e

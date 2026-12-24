@@ -6,6 +6,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(Connection.self) private var connection
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("wateringActivity") private var wateringActivity = false
     @State var store: HomeStore
     @State private var selected: Int?
     @State private var panel: Panel?
@@ -50,8 +51,16 @@ struct HomeView: View {
             if store.loading { ProgressView().controlSize(.large) }
         }
         .task { await store.run() }
+        .task(id: store.observed) {
+            if case .unit(let url) = connection.target, let alerts = snapshot?.alerts {
+                await GardenUpdates.notify(alerts, unit: url)
+            }
+        }
+        .onChange(of: store.observed, initial: true) { _, _ in reconcileWatering() }
+        .onChange(of: wateringActivity) { _, _ in reconcileWatering() }
         // Back from the background: catch up now rather than at the next event or poll.
         .onChange(of: scenePhase) { _, phase in
+            if phase == .background { GardenUpdates.schedule() }
             if phase == .active { Task { await store.refresh() } }
         }
         .sensoryFeedback(.selection, trigger: selected)
@@ -71,6 +80,14 @@ struct HomeView: View {
             .presentationBackground(Theme.card)
             .presentationDetents(p == .settings ? [.large] : [.medium, .large])
         }
+    }
+
+    private func reconcileWatering() {
+        guard case .unit(let url) = connection.target else {
+            GardenUpdates.watering(nil, unit: nil, observed: .now)
+            return
+        }
+        GardenUpdates.watering(store.snapshot?.pump, unit: url, observed: store.observed)
     }
 
     private func header(_ snapshot: HomeSnapshot?, _ pods: [TowerPod]) -> some View {

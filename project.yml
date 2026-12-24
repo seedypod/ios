@@ -25,6 +25,9 @@ targets:
     platform: iOS
     sources:
       - path: Seedypod
+    dependencies:
+      - target: Watering
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.jonathanng.seedypod
@@ -38,6 +41,25 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ZUR2343J7S
         PRODUCT_NAME: Seedypod
+
+  Watering:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Watering
+      - path: Seedypod/Models/WateringAttributes.swift
+    info:
+      path: Watering/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jonathanng.seedypod.watering
+        DEVELOPMENT_TEAM: ZUR2343J7S
+        SKIP_INSTALL: YES
 
   SeedypodTests:
     type: bundle.unit-test

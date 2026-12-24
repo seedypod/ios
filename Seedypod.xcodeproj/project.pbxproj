@@ -15,21 +15,26 @@
 		3D7F784E4D4CF202E06532BA /* SeedypodAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178A92E9855FBB31454E2F49 /* SeedypodAPI.swift */; };
 		438FEEDC23E039921D7A6F43 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B71C6C36E51AE138D455415 /* Theme.swift */; };
 		44E981F19EB9648F25BCD569 /* TowerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A67383EDEF2A8721E4143F7 /* TowerTests.swift */; };
+		45D150AB4EF0B96136550304 /* WateringAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C290AC38A7DC369CFE24450 /* WateringAttributes.swift */; };
 		4C9D53598A1B42A40033D675 /* IBMPlexMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0FADC5B23C0B156DD1791B10 /* IBMPlexMono-Medium.ttf */; };
 		56AF1D94A5FB936B787B5528 /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85470ED5F4F3C4EA77483086 /* Panels.swift */; };
 		59FD9AB51238AEBCF21BA11B /* IBMPlexMono-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7ED79FB8BCF818FE175C94F9 /* IBMPlexMono-Light.ttf */; };
 		5B17C575D9A8A28F150E1C1F /* TowerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BADB64AD18E5719CFD7E35 /* TowerView.swift */; };
 		6250C011980C4C40C17C0A5E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6549A4D917DEAE32F3774540 /* SettingsView.swift */; };
 		63439CD0E388205A78C96B27 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662CDEC6325BF4C083FE3F7D /* HomeView.swift */; };
+		6FF5272D09B719A6AC64B57B /* Watering.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3F13A47B20546450F30F3897 /* Watering.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7C965F88BEA873B4D754BE9E /* AppLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08703882D194C690E4E83609 /* AppLogicTests.swift */; };
 		819346682C347A374650D735 /* PlantKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D79460ACAA5C68879D7B01 /* PlantKit.swift */; };
+		90C8647D6B70FAA1A69FB9DB /* WateringWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA323D45A30B477955B7B1B9 /* WateringWidget.swift */; };
 		95F1B9D174958C8AB06143D2 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9402F3881AE0BFD81EE5540 /* ConnectView.swift */; };
 		99907476ADF04C093A8BCC30 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B81BB39394FB573BC0E7D983 /* IBMPlexMono-Regular.ttf */; };
 		A09689224FBA6AE9721CEDC9 /* EventStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927E7739E51DE9852B8D302B /* EventStream.swift */; };
 		AD397427ACD7BA8439FCA424 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6D8475C2A61CD6FE39AD8F1 /* Assets.xcassets */; };
 		B51E91031B6F8DB834829C36 /* DemoClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF847986F8ADA5AF2C3011F5 /* DemoClient.swift */; };
+		B72D22A68F178AD70CAB1404 /* WateringAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C290AC38A7DC369CFE24450 /* WateringAttributes.swift */; };
 		BE961FA3E5926FFEAFF800FC /* PodView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C71DC67FD54C6C02FE26D8 /* PodView.swift */; };
 		D26E1AE1226A2B22DF623170 /* CoreClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F562E2F69A2562F677161921 /* CoreClient.swift */; };
+		D5CB0978153CEFF2ECAF5AFA /* GardenUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66791B9BDD08C922BF85202F /* GardenUpdates.swift */; };
 		DB4F06D09600866BFD7A3583 /* TowerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DEDFA949FBEA2E032F79791 /* TowerScene.swift */; };
 		E93A96DEA1D1BC34709A0042 /* CoreClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E6D807A37FCF29E77E55EEE /* CoreClientTests.swift */; };
 		EE6B9E17E9F67708918B4B5C /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = E496FD5262A7A4157C4D03B2 /* OFL.txt */; };
@@ -37,6 +42,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		6F7F401C76EA8E72B685F291 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3C69B90B4ACC0286396CF4C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F7613123A5A132CA510C61F4;
+			remoteInfo = Watering;
+		};
 		DB3992988D2A45B8DBEB2199 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 3C69B90B4ACC0286396CF4C3 /* Project object */;
@@ -46,20 +58,38 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		A06E371620482CCFDE82E9B3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6FF5272D09B719A6AC64B57B /* Watering.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		08703882D194C690E4E83609 /* AppLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogicTests.swift; sourceTree = "<group>"; };
 		0FADC5B23C0B156DD1791B10 /* IBMPlexMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Medium.ttf"; sourceTree = "<group>"; };
 		160AC78CDC6A9203DBA1ADAB /* Seedypod.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Seedypod.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		178A92E9855FBB31454E2F49 /* SeedypodAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedypodAPI.swift; sourceTree = "<group>"; };
 		1B71C6C36E51AE138D455415 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1E39A5484FBDA42AB0EAF790 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		26D79460ACAA5C68879D7B01 /* PlantKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantKit.swift; sourceTree = "<group>"; };
 		2A16F90BF2608213B7DE07B7 /* SeedypodApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedypodApp.swift; sourceTree = "<group>"; };
 		2E6D807A37FCF29E77E55EEE /* CoreClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreClientTests.swift; sourceTree = "<group>"; };
 		3DF92A9AFE89AD71EE7A834E /* UnitDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitDiscovery.swift; sourceTree = "<group>"; };
+		3F13A47B20546450F30F3897 /* Watering.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = Watering.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C290AC38A7DC369CFE24450 /* WateringAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WateringAttributes.swift; sourceTree = "<group>"; };
 		5DEC0542C88AEA226C4CBFA0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5DEDFA949FBEA2E032F79791 /* TowerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TowerScene.swift; sourceTree = "<group>"; };
 		6549A4D917DEAE32F3774540 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		662CDEC6325BF4C083FE3F7D /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		66791B9BDD08C922BF85202F /* GardenUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenUpdates.swift; sourceTree = "<group>"; };
 		70C71DC67FD54C6C02FE26D8 /* PodView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodView.swift; sourceTree = "<group>"; };
 		7ED79FB8BCF818FE175C94F9 /* IBMPlexMono-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Light.ttf"; sourceTree = "<group>"; };
 		85470ED5F4F3C4EA77483086 /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
@@ -76,6 +106,7 @@
 		CF847986F8ADA5AF2C3011F5 /* DemoClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoClient.swift; sourceTree = "<group>"; };
 		D6D8475C2A61CD6FE39AD8F1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E496FD5262A7A4157C4D03B2 /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
+		EA323D45A30B477955B7B1B9 /* WateringWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WateringWidget.swift; sourceTree = "<group>"; };
 		F562E2F69A2562F677161921 /* CoreClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -85,6 +116,7 @@
 			children = (
 				8F22736B43B99DB1430095CA /* Connection.swift */,
 				927E7739E51DE9852B8D302B /* EventStream.swift */,
+				66791B9BDD08C922BF85202F /* GardenUpdates.swift */,
 				BAEC98BAA1ACF5307DC0DFA3 /* HomeStore.swift */,
 				3DF92A9AFE89AD71EE7A834E /* UnitDiscovery.swift */,
 			);
@@ -168,6 +200,7 @@
 			children = (
 				2C0341E6AB66FB0ABE652694 /* Seedypod */,
 				56494B067D0A92F39DF5B9A2 /* SeedypodTests */,
+				D62BEE0DA89E2EBB9ECC3DDE /* Watering */,
 				D6B930BDC68C09537BF7D105 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -177,6 +210,7 @@
 			children = (
 				89E73F06BC5537F1B089D03B /* Models.swift */,
 				70C71DC67FD54C6C02FE26D8 /* PodView.swift */,
+				5C290AC38A7DC369CFE24450 /* WateringAttributes.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -192,11 +226,21 @@
 			path = Tower;
 			sourceTree = "<group>";
 		};
+		D62BEE0DA89E2EBB9ECC3DDE /* Watering */ = {
+			isa = PBXGroup;
+			children = (
+				1E39A5484FBDA42AB0EAF790 /* Info.plist */,
+				EA323D45A30B477955B7B1B9 /* WateringWidget.swift */,
+			);
+			path = Watering;
+			sourceTree = "<group>";
+		};
 		D6B930BDC68C09537BF7D105 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				160AC78CDC6A9203DBA1ADAB /* Seedypod.app */,
 				938CCE68AC2B282B2EFC857F /* SeedypodTests.xctest */,
+				3F13A47B20546450F30F3897 /* Watering.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -239,10 +283,12 @@
 			buildPhases = (
 				1C2B1FF44B0A32073B943422 /* Sources */,
 				E9D6F0309EA8173D94DA2289 /* Resources */,
+				A06E371620482CCFDE82E9B3 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				28759A4A8076E080215AADE7 /* PBXTargetDependency */,
 			);
 			name = Seedypod;
 			packageProductDependencies = (
@@ -250,6 +296,23 @@
 			productName = Seedypod;
 			productReference = 160AC78CDC6A9203DBA1ADAB /* Seedypod.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F7613123A5A132CA510C61F4 /* Watering */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 800D2D1D198CAD37BB192111 /* Build configuration list for PBXNativeTarget "Watering" */;
+			buildPhases = (
+				0A1B39B5FD3D6C911C08A69E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Watering;
+			packageProductDependencies = (
+			);
+			productName = Watering;
+			productReference = 3F13A47B20546450F30F3897 /* Watering.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -264,10 +327,12 @@
 						DevelopmentTeam = ZUR2343J7S;
 						ProvisioningStyle = Automatic;
 					};
+					F7613123A5A132CA510C61F4 = {
+						DevelopmentTeam = ZUR2343J7S;
+					};
 				};
 			};
 			buildConfigurationList = DEC6D7B8F042EDBBC1836542 /* Build configuration list for PBXProject "Seedypod" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -277,11 +342,13 @@
 			mainGroup = B8E24DCB0DE35E410D288DAC;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = D6B930BDC68C09537BF7D105 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				6797D232164FB85E58E4ACA8 /* Seedypod */,
 				416E56578E599CA4861A3B87 /* SeedypodTests */,
+				F7613123A5A132CA510C61F4 /* Watering */,
 			);
 		};
 /* End PBXProject section */
@@ -302,6 +369,15 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0A1B39B5FD3D6C911C08A69E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45D150AB4EF0B96136550304 /* WateringAttributes.swift in Sources */,
+				90C8647D6B70FAA1A69FB9DB /* WateringWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1C2B1FF44B0A32073B943422 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -311,6 +387,7 @@
 				D26E1AE1226A2B22DF623170 /* CoreClient.swift in Sources */,
 				B51E91031B6F8DB834829C36 /* DemoClient.swift in Sources */,
 				A09689224FBA6AE9721CEDC9 /* EventStream.swift in Sources */,
+				D5CB0978153CEFF2ECAF5AFA /* GardenUpdates.swift in Sources */,
 				22F8DBE205023868A8792627 /* HomeStore.swift in Sources */,
 				63439CD0E388205A78C96B27 /* HomeView.swift in Sources */,
 				28D0BEC2D61BB8327DCC2ACC /* Models.swift in Sources */,
@@ -325,6 +402,7 @@
 				DB4F06D09600866BFD7A3583 /* TowerScene.swift in Sources */,
 				5B17C575D9A8A28F150E1C1F /* TowerView.swift in Sources */,
 				3837205658B15B3EB410F187 /* UnitDiscovery.swift in Sources */,
+				B72D22A68F178AD70CAB1404 /* WateringAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -341,6 +419,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		28759A4A8076E080215AADE7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F7613123A5A132CA510C61F4 /* Watering */;
+			targetProxy = 6F7F401C76EA8E72B685F291 /* PBXContainerItemProxy */;
+		};
 		6F4439DC4BA045328DDF79AD /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 6797D232164FB85E58E4ACA8 /* Seedypod */;
@@ -433,6 +516,23 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6E49FBEC439FCD8F00C5341C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEVELOPMENT_TEAM = ZUR2343J7S;
+				INFOPLIST_FILE = Watering/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanng.seedypod.watering;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -562,9 +662,35 @@
 			};
 			name = Debug;
 		};
+		E6A8EFD0CC1282377907CF12 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEVELOPMENT_TEAM = ZUR2343J7S;
+				INFOPLIST_FILE = Watering/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanng.seedypod.watering;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		800D2D1D198CAD37BB192111 /* Build configuration list for PBXNativeTarget "Watering" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6A8EFD0CC1282377907CF12 /* Debug */,
+				6E49FBEC439FCD8F00C5341C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		CC5AC1535654A84CEBD5BCE1 /* Build configuration list for PBXNativeTarget "Seedypod" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

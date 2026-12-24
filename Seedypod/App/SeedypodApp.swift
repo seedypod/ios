@@ -1,10 +1,14 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct SeedypodApp: App {
     @State private var connection = Connection()
 
+    private let presenter = AlertPresenter()
+
     init() {
+        UNUserNotificationCenter.current().delegate = presenter
         PodComponent.registerComponent()
         PartComponent.registerComponent()
     }
@@ -16,6 +20,7 @@ struct SeedypodApp: App {
                 .foregroundStyle(Theme.text1)
                 .tint(Theme.podOK)
         }
+        .backgroundTask(.appRefresh(GardenUpdates.taskID)) { await GardenUpdates.check() }
     }
 }
 
