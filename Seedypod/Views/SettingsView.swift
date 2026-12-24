@@ -35,21 +35,10 @@ struct SettingsView: View {
 
                 if case .unit(let url) = connection.target {
                     Section {
-                        Toggle("Garden alerts", isOn: $alerts)
-                            .onChange(of: alerts) { _, enabled in
-                                Task {
-                                    let allowed = enabled ? (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) == true : false
-                                    guard alerts == enabled else { return }
-                                    if enabled { denied = !allowed }
-                                    alerts = allowed
-                                    UserDefaults.standard.set(allowed, forKey: GardenUpdates.enabledKey(url))
-                                    if allowed, let client = connection.api as? CoreClient,
-                                       let current = try? await client.activeAlerts(), alerts {
-                                        _ = GardenUpdates.newAlerts(current, unit: url, defaults: .standard)
-                                    }
-                                    GardenUpdates.schedule()
-                                }
-                            }
+                        Toggle("Garden alerts", isOn: Binding(
+                            get: { alerts },
+                            set: { setAlerts($0, for: url) }
+                        ))
                         if denied, let settings = URL(string: UIApplication.openSettingsURLString) {
                             Link("Allow notifications in iOS Settings", destination: settings)
                         }
@@ -100,6 +89,25 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .onAppear { key = connection.apiKey }
+        }
+    }
+
+    private func setAlerts(_ enabled: Bool, for url: URL) {
+        alerts = enabled
+        denied = false
+        if !enabled {
+            GardenUpdates.setEnabled(false, unit: url, defaults: .standard)
+            GardenUpdates.schedule()
+            return
+        }
+        Task {
+            let center = UNUserNotificationCenter.current()
+            let allowed = (try? await center.requestAuthorization(options: [.alert, .sound])) == true
+            guard alerts, connection.target == .unit(url) else { return }
+            denied = !allowed
+            alerts = allowed
+            GardenUpdates.setEnabled(allowed, unit: url, defaults: .standard)
+            await GardenUpdates.check()
         }
     }
 

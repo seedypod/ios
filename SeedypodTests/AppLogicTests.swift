@@ -242,5 +242,10 @@ import Testing
         #expect(GardenUpdates.newAlerts(next, unit: kitchen, defaults: defaults) == [alert(2)])
         #expect(GardenUpdates.newAlerts(next, unit: kitchen, defaults: defaults).isEmpty)
         #expect(GardenUpdates.newAlerts(next, unit: porch, defaults: defaults).isEmpty)
+        GardenUpdates.setEnabled(false, unit: kitchen, defaults: defaults)
+        GardenUpdates.setEnabled(true, unit: kitchen, defaults: defaults)
+        let later = next + [alert(3)]
+        #expect(GardenUpdates.newAlerts(later, unit: kitchen, defaults: defaults).isEmpty)
+        #expect(GardenUpdates.newAlerts(later, unit: porch, defaults: defaults) == [alert(3)])
     }
 }

@@ -17,6 +17,14 @@ enum GardenUpdates {
 
     static func enabledKey(_ url: URL) -> String { "alerts.\(url.absoluteString)" }
 
+    static func setEnabled(_ enabled: Bool, unit: URL, defaults: UserDefaults) {
+        let key = enabledKey(unit)
+        if enabled && !defaults.bool(forKey: key) {
+            defaults.removeObject(forKey: "seen.\(unit.absoluteString)")
+        }
+        defaults.set(enabled, forKey: key)
+    }
+
     /// Remember active identities, including the raise time in case the database is restored.
     static func newAlerts(_ alerts: [CoreAlert], unit: URL, defaults: UserDefaults) -> [CoreAlert] {
         let key = "seen.\(unit.absoluteString)"
