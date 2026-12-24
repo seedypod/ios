@@ -21,6 +21,17 @@ account, no cloud and no telemetry.
 - **Demo mode:** a simulated tower on day 19 of a grow, with no hardware
   needed.
 
+## Local updates
+
+In Settings, turn on **Garden alerts** for a connected unit. The first check
+establishes a silent baseline. The app checks active alerts while open and
+requests opportunistic background refreshes on the local network. iOS decides
+when to run them. An alert that clears between checks can be missed.
+
+Turn on **Watering Live Activity** and open the app during a bounded run to
+see its estimated remaining time. The countdown can go stale while the app is
+suspended. Open the app to verify pump status. Both options default to off.
+
 ## Build
 
 Requires Xcode 26+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
@@ -36,6 +47,9 @@ xcodebuild test -project Seedypod.xcodeproj -scheme Seedypod \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGNING_ALLOWED=NO
 swiftlint --strict
 ```
+
+For a device build, select the same signing team for Seedypod and Watering.
+Keep the extension's bundle ID under the app's ID with a `.watering` suffix.
 
 To work against a unit without hardware, run core's simulator
 (`pnpm dev:sim` in seedypod/core) and connect to `<your Mac's IP>:3000`.

@@ -26,6 +26,10 @@ final class CoreClient: SeedypodAPI {
         try await query("system.info")
     }
 
+    func activeAlerts() async throws -> [CoreAlert] {
+        try await query("alerts.list", ActiveOnly(activeOnly: true))
+    }
+
     func home() async throws -> HomeSnapshot {
         let slots = try await batchQuery([
             .init("grow.pods"),

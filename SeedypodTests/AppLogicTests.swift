@@ -225,3 +225,22 @@ import Testing
         #expect(pods[7].statusSince != nil)
     }
 }
+
+@MainActor @Suite struct GardenUpdateTests {
+    @Test func silentBaselineAndIndependentUnits() throws {
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let kitchen = try #require(URL(string: "http://kitchen.local"))
+        let porch = try #require(URL(string: "http://porch.local"))
+        func alert(_ id: Int, dismissed: Bool = false) -> CoreAlert {
+            CoreAlert(id: id, kind: "water_low", active: true, detail: "Low",
+                      raisedAt: "t", clearedAt: nil, acknowledgedAt: nil, dismissedAt: dismissed ? "t" : nil)
+        }
+        #expect(GardenUpdates.newAlerts([alert(1)], unit: kitchen, defaults: defaults).isEmpty)
+        let next = [alert(1), alert(2), alert(3, dismissed: true)]
+        #expect(GardenUpdates.newAlerts(next, unit: kitchen, defaults: defaults) == [alert(2)])
+        #expect(GardenUpdates.newAlerts(next, unit: kitchen, defaults: defaults).isEmpty)
+        #expect(GardenUpdates.newAlerts(next, unit: porch, defaults: defaults).isEmpty)
+    }
+}

@@ -1,10 +1,14 @@
 import SwiftUI
+import UserNotifications
 
 /// The unit, the connection and its key, and a way back to the connect screen.
 struct SettingsView: View {
     @Environment(Connection.self) private var connection
     @Environment(\.dismiss) private var dismiss
     let system: SystemInfo?
+    @AppStorage("wateringActivity") private var wateringActivity = false
+    @State private var alerts = false
+    @State private var denied = false
     @State private var key = ""
 
     var body: some View {
@@ -29,6 +33,35 @@ struct SettingsView: View {
                     }
                 }
 
+                if case .unit(let url) = connection.target {
+                    Section {
+                        Toggle("Garden alerts", isOn: $alerts)
+                            .onChange(of: alerts) { _, enabled in
+                                Task {
+                                    let allowed = enabled ? (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) == true : false
+                                    guard alerts == enabled else { return }
+                                    if enabled { denied = !allowed }
+                                    alerts = allowed
+                                    UserDefaults.standard.set(allowed, forKey: GardenUpdates.enabledKey(url))
+                                    if allowed, let client = connection.api as? CoreClient,
+                                       let current = try? await client.activeAlerts(), alerts {
+                                        _ = GardenUpdates.newAlerts(current, unit: url, defaults: .standard)
+                                    }
+                                    GardenUpdates.schedule()
+                                }
+                            }
+                        if denied, let settings = URL(string: UIApplication.openSettingsURLString) {
+                            Link("Allow notifications in iOS Settings", destination: settings)
+                        }
+                        Toggle("Watering Live Activity", isOn: $wateringActivity)
+                    } header: {
+                        Text("Local updates")
+                    } footer: {
+                        Text("The first check is silent. Background checks depend on iOS and local network access. Open the app during watering to start an estimated countdown.")
+                    }
+                    .onAppear { alerts = UserDefaults.standard.bool(forKey: GardenUpdates.enabledKey(url)) }
+                }
+
                 if !connection.isDemo {
                     Section {
                         SecureField("API key", text: $key)
@@ -49,6 +82,8 @@ struct SettingsView: View {
                     Button(connection.isDemo ? "Leave the demo" : "Connect to another unit", role: .destructive) {
                         dismiss()
                         connection.disconnect()
+                        GardenUpdates.schedule()
+                        Task { await GardenUpdates.watering(nil, enabled: false) }
                     }
                 }
 
