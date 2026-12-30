@@ -68,7 +68,7 @@ final class CoreClient: SeedypodAPI {
     }
 
     func stopPump() async throws -> ActuatorState {
-        try await mutate("pump.stop", Empty())
+        try await mutateWithoutInput("pump.stop")
     }
 
     func markHarvested(slot: Int) async throws -> Pod {
@@ -138,12 +138,21 @@ final class CoreClient: SeedypodAPI {
 
     /// POST /api/trpc/{procedure} with body {"json":…}
     func mutate<T: Decodable>(_ procedure: String, _ input: some Encodable & Sendable) async throws -> T {
+        try await post(procedure, body: JSONEncoder().encode(SuperJSON(json: input)))
+    }
+
+    /// POST /api/trpc/{procedure} with body {}: superjson's encoding of no input, which `z.void()` procedures require.
+    func mutateWithoutInput<T: Decodable>(_ procedure: String) async throws -> T {
+        try await post(procedure, body: Data("{}".utf8))
+    }
+
+    private func post<T: Decodable>(_ procedure: String, body: Data) async throws -> T {
         guard let url = URL(string: "\(baseURL.absoluteString)/api/trpc/\(procedure)") else { throw APIError.invalidURL }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.timeoutInterval = 15
-        request.httpBody = try JSONEncoder().encode(SuperJSON(json: input))
+        request.httpBody = body
         let data = try await send(request, procedure: procedure)
         return try decodeEnvelope(data)
     }
