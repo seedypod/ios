@@ -82,6 +82,19 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
         #expect((body["json"] as? [String: Any])?["durationS"] as? Int == 60)
     }
 
+    @Test func stopPumpSendsNoInput() async throws {
+        let session = StubProtocol.session("stop") { _ in
+            (200, #"{"result":{"data":{"json":{"on":false,"level":0,"since":"2026-11-01T00:00:00.000Z","fault":null,"remainingS":null}}}}"#)
+        }
+        let state = try await CoreClient(baseURL: base, session: session).stopPump()
+        #expect(!state.on)
+        let req = try #require(StubProtocol.requests("stop").first)
+        #expect(req.httpMethod == "POST")
+        #expect(req.url?.path == "/api/trpc/pump.stop")
+        // Core's z.void() rejects {"json":{}}.
+        #expect(req.httpBody == Data("{}".utf8))
+    }
+
     @Test func homeBatchesEveryQueryAndToleratesOptionalFailures() async throws {
         let ok = { (json: String) in #"{"result":{"data":{"json":\#(json)}}}"# }
         let slots = [
